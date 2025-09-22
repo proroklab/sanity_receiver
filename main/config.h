@@ -6,18 +6,20 @@
 #define SBUS_PACKET_SIZE 25
 #define SBUS_RATE 100
 #define SBUS_DELAY_MS (1000 / SBUS_RATE)
-#define SBUS_INVERT (0)
+#define SBUS_INVERT (1)
+
+#define CTRL_DISARM_TIMEOUT_MS 1000
 
 #define CHANNEL_MIN 1000
 #define CHANNEL_MAX 2000
 #define UART_MIN 192
 #define UART_MAX 1793
 
-#define WIFI_SSID "robotlab"
-#define WIFI_PASS "**r0b0t**"
+#define WIFI_SSID "WIFI_SSID"
+#define WIFI_PASS "WIFI_PASSWORD"
 
 #define UDP_PORT 10240
-#define UDP_BUF_SIZE 1024
+#define UDP_BUF_SIZE 2048
 
 #define SWMC_STREAM_ID 777
 #define SWMC_FAST_DECODE (0)
@@ -36,3 +38,6 @@ uint8_t packet_counter = 0;
 
 uint8_t MY_ID = 1;
 
+#define STATIC_IP_ADDR "10.0.0.101"
+#define STATIC_GATEWAY "10.0.0.1"
+#define STATIC_NETMASK "255.255.255.0"

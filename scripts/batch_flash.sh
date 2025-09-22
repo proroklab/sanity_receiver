@@ -18,19 +18,24 @@ do
     current_id=$input_id
   fi
 
-  # Print the current MY_ID value
-  echo "Setting MY_ID to $current_id"
+  # Calculate the new IP address (100 + MY_ID)
+  new_ip_suffix=$((100 + current_id))
 
-  # Update MY_ID in the config.h file using a temporary file
+  # Print the current MY_ID value and IP address
+  echo "Setting MY_ID to $current_id"
+  echo "Setting STATIC_IP_ADDR to 10.0.0.$new_ip_suffix"
+
+  # Update MY_ID and STATIC_IP_ADDR in the config.h file using a temporary file
   temp_file=$(mktemp)
-  sed "s/^uint8_t MY_ID = .*/uint8_t MY_ID = $current_id;/" $CONFIG_FILE > "$temp_file"
+  sed "s/^uint8_t MY_ID = .*/uint8_t MY_ID = $current_id;/" $CONFIG_FILE | \
+  sed "s/^#define STATIC_IP_ADDR \"10\.0\.0\.[0-9]*\"/#define STATIC_IP_ADDR \"10.0.0.$new_ip_suffix\"/" > "$temp_file"
   mv "$temp_file" $CONFIG_FILE
 
   # Change to the project directory (absolute path)
   cd $PROJECT_DIR || { echo "Failed to change directory to $PROJECT_DIR"; exit 1; }
 
   # Print a message before flashing
-  echo "Building and flashing ESP32 with MY_ID $current_id..."
+  echo "Building and flashing ESP32 with MY_ID $current_id and IP 10.0.0.$new_ip_suffix..."
 
   # Build the project
   if ! idf.py build; then
@@ -45,7 +50,7 @@ do
   fi
 
   # Wait for user to plug in the next ESP32
-  echo "Flashing completed for MY_ID $current_id. Please plug in the next ESP32 and press any key to continue..."
+  echo "Flashing completed for MY_ID $current_id (IP: 10.0.0.$new_ip_suffix). Please plug in the next ESP32 and press any key to continue..."
   read -n 1 -s
 
   # Increment MY_ID for the next iteration
